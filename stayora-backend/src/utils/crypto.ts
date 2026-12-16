@@ -13,7 +13,11 @@ function getEncryptionKey(): Buffer {
         "Generate one with: openssl rand -hex 32",
     );
   }
-  return Buffer.from(key, "hex");
+  if (/^[0-9a-fA-F]{64}$/.test(key)) {
+    return Buffer.from(key, "hex");
+  }
+  // Accept a generated secret in any format by deriving a 32-byte key.
+  return crypto.createHash("sha256").update(key).digest();
 }
 
 // Encrypt plaintext using AES-256-GCM.
