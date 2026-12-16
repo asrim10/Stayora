@@ -16,6 +16,12 @@ export const captchaMiddleware = async (
     return next();
   }
 
+  // Captcha is optional: when no Turnstile secret is configured (for
+  // example a fresh deploy without Cloudflare keys yet), do not block auth.
+  if (!TURNSTILE_SECRET) {
+    return next();
+  }
+
   const token = req.body.captchaToken;
   if (!token) {
     return res.status(400).json({
