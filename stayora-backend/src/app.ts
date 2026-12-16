@@ -38,7 +38,9 @@ const corsOptions = {
     "http://localhost:3000",
     "http://localhost:3001",
     "http://localhost:3005",
-  ],
+    "https://asrimsuwal.runs-on.dev",
+    process.env.CLIENT_URL,
+  ].filter(Boolean) as string[],
   optionsSuccessStatus: 200,
   credentials: true,
 };
