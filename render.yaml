@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: stayora-backend
+    runtime: node
+    plan: free
+    rootDir: stayora-backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://asrimsuwal.runs-on.dev
+      - key: GOOGLE_CALLBACK_URL
+        value: https://asrimsuwal.runs-on.dev/api/auth/google/callback
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MFA_ENCRYPTION_KEY
+        generateValue: true
